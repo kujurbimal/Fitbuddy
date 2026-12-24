@@ -2,7 +2,7 @@
   "name": "fitbuddy-web",
   "version": "1.0.0",
   "private": true,
-  "homepage": "https://kujurbimal.github.io/ultimate-fitness-app",
+  "homepage": "https://kujurbimal.github.io/Fitbuddy",
   "dependencies": {
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
