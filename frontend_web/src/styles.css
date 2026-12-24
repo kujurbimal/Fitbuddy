@@ -1,43 +1,83 @@
-body {
-  font-family: 'Inter', sans-serif;
-  margin: 20px;
-  background-color: #f4f7f9;
-}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
 
-h1, h2, h3 {
-  color: #2c3e50;
+:root {
+  --fb-ink: #18332a;
+  --fb-muted: #728078;
+  --fb-green: #16845b;
+  --fb-green-dark: #102c25;
+  --fb-mint: #e9f6ef;
+  --fb-line: #e5ece7;
+  --fb-bg: #f5f8f6;
 }
-
-.tracker, .weight-loss {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-  margin-bottom: 30px;
-}
-
-.input-row {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 15px;
-}
-
-input {
-  flex: 1;
-  padding: 8px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-}
-
-button {
-  background: #3498db;
-  color: white;
-  border: none;
-  padding: 8px 12px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #2980b9;
-}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fb-bg); color: var(--fb-ink); font-family: 'DM Sans', sans-serif; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.app-shell { min-height: 100vh; }
+header { position: sticky; top: 0; z-index: 10; box-shadow: 0 3px 16px rgba(16,44,37,.12); }
+.page-content { width: min(1240px, calc(100% - 40px)); margin: 30px auto 56px; }
+.fitbuddy-dashboard { display: flex; flex-direction: column; gap: 22px; }
+.fb-welcome { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; padding: 10px 2px 4px; }
+.fb-welcome h1 { font: 800 clamp(26px,4vw,38px)/1.15 Manrope,sans-serif; letter-spacing:-1.2px; margin:8px 0; color:var(--fb-ink); max-width:720px; }
+.fb-welcome p:not(.fb-eyebrow) { color:var(--fb-muted); margin:0; font-size:15px; }
+.fb-eyebrow { color:var(--fb-green); font-size:11px; font-weight:800; letter-spacing:1.5px; margin:0; }
+.fb-date { color:var(--fb-muted); font-size:13px; white-space:nowrap; padding-bottom:5px; }
+.fb-summary-grid { display:grid; grid-template-columns:1.15fr 1fr .85fr; gap:16px; }
+.fb-card,.weight-loss { background:#fff; border:1px solid var(--fb-line); border-radius:18px; padding:22px; box-shadow:0 5px 22px rgba(25,55,41,.045); min-width:0; }
+.fb-card-heading,.fb-progress-label,.fb-section-heading,.fb-meal-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.fb-card-heading { font-size:14px; font-weight:700; }
+.fb-icon { color:var(--fb-green); font-size:22px; }
+.fb-calorie-number { font:800 38px Manrope,sans-serif; margin:15px 0 14px; letter-spacing:-1.5px; }
+.fb-calorie-number small,.fb-water-number small { font:600 13px 'DM Sans',sans-serif; color:var(--fb-muted); letter-spacing:0; }
+.fb-progress-track { height:9px; background:#edf2ee; border-radius:20px; overflow:hidden; }
+.fb-progress-fill { height:100%; background:linear-gradient(90deg,#16845b,#75c99a); border-radius:20px; transition:width .2s; }
+.fb-progress-label { color:var(--fb-muted); font-size:11px; margin-top:8px; }
+.fb-goal-label { display:flex; align-items:center; justify-content:space-between; gap:10px; color:var(--fb-muted); font-size:12px; margin-top:17px; }
+.fb-goal-label input { width:90px; padding:7px; border:1px solid var(--fb-line); border-radius:8px; color:var(--fb-ink); }
+.fb-muted { color:var(--fb-muted); font-size:12px; }
+.fb-macro-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:22px 0 12px; }
+.fb-metric { display:flex; flex-direction:column; gap:7px; }
+.fb-metric strong { font:800 23px Manrope,sans-serif; }
+.fb-metric strong small { font:600 11px 'DM Sans',sans-serif; color:var(--fb-muted); }
+.fb-protein { color:#16845b; } .fb-carbs { color:#bd8433; } .fb-fat { color:#8a6bc0; }
+.fb-hint { color:var(--fb-muted); font-size:11px; margin:0; }
+.fb-water-number { font:800 32px Manrope,sans-serif; margin:17px 0 8px; }
+.fb-water-glasses { display:flex; gap:8px; color:#e2eae5; font-size:19px; }
+.fb-water-glasses .filled { color:#39a9d0; }
+.fb-water-actions { display:flex; gap:8px; margin-top:15px; }
+.fb-water-actions button { border:1px solid #cde8da; background:#f1faf4; color:var(--fb-green); border-radius:9px; padding:7px 12px; font-size:12px; font-weight:700; }
+.fb-diary-card { padding:25px; }
+.fb-section-heading { margin-bottom:20px; }
+.fb-section-heading h2 { margin:5px 0 0; font:800 24px Manrope,sans-serif; }
+.fb-entry-count { background:var(--fb-mint); color:var(--fb-green); border-radius:30px; padding:7px 12px; font-size:12px; font-weight:700; }
+.fb-food-form { background:#f8fbf9; border:1px solid var(--fb-line); border-radius:14px; padding:18px; }
+.fb-form-title { font-weight:700; font-size:14px; margin-bottom:14px; }
+.fb-form-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.fb-field { display:flex; flex-direction:column; gap:6px; font-size:11px; color:var(--fb-muted); font-weight:700; }
+.fb-field-wide { grid-column:span 2; }
+.fb-field input,.fb-field select { width:100%; min-width:0; border:1px solid #dce6df; border-radius:9px; background:#fff; color:var(--fb-ink); padding:10px 11px; outline:none; font-size:13px; }
+.fb-field input:focus,.fb-field select:focus { border-color:var(--fb-green); box-shadow:0 0 0 3px rgba(22,132,91,.1); }
+.fb-primary-button { margin-top:14px; border:0; border-radius:9px; padding:11px 17px; background:var(--fb-green); color:white; font-size:13px; font-weight:700; }
+.fb-primary-button:hover { background:#116b49; }
+.fb-meal-list { margin-top:20px; }
+.fb-meal-section { border-top:1px solid var(--fb-line); padding:15px 2px 5px; }
+.fb-meal-heading h3 { margin:0; font:700 16px Manrope,sans-serif; }
+.fb-meal-heading span { color:var(--fb-muted); font-size:12px; }
+.fb-empty-meal { color:#9aa69f; font-size:12px; margin:12px 0 5px; }
+.fb-food-entry { display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid #f0f3f1; }
+.fb-food-entry div { flex:1; min-width:0; }
+.fb-food-entry strong { font-size:13px; }
+.fb-food-entry small { display:block; color:var(--fb-muted); font-size:11px; margin-top:4px; }
+.fb-entry-kcal { white-space:nowrap; }
+.fb-remove-button { border:0; background:#fff1ef; color:#b94c3d; border-radius:7px; width:28px; height:28px; font-size:19px; }
+.weight-loss { margin:0; }
+.weight-loss h2 { margin-top:0; font:800 21px Manrope,sans-serif; }
+.weight-loss .input-row { display:flex; gap:10px; flex-wrap:wrap; }
+.weight-loss input { min-width:0; flex:1; padding:11px; border:1px solid var(--fb-line); border-radius:9px; }
+.weight-loss button { background:var(--fb-green); border:0; border-radius:9px; color:white; padding:10px 15px; font-weight:700; }
+.bmi-result { background:#f1faf4; border-radius:12px; padding:14px; margin:14px 0; }
+.bmi-result h3 { margin:0 0 5px; }
+.bmi-history { margin-top:18px; }
+.fb-disclaimer { color:#89968e; font-size:11px; text-align:center; margin:0; }
+@media (max-width:850px) { .fb-summary-grid { grid-template-columns:1fr 1fr; } .fb-water-card { grid-column:span 2; } .fb-form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:560px) { .page-content { width:calc(100% - 24px); margin:18px auto 36px; } .fb-welcome { display:block; } .fb-date { margin-top:12px; } .fb-summary-grid { grid-template-columns:1fr; } .fb-water-card { grid-column:auto; } .fb-card,.weight-loss { padding:17px; } .fb-form-grid { grid-template-columns:1fr 1fr; } .fb-field-wide { grid-column:span 2; } .fb-food-form { padding:13px; } .fb-food-entry { gap:7px; } header { padding:13px 16px !important; } }
