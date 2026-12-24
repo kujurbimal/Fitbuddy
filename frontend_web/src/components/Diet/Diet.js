@@ -1,6 +1,6 @@
 import React from "react";
-import CalorieTracker from "./Diet/CalorieTracker";
-import WeightLossTracker from "./Diet/WeightLossTracker";
+import CalorieTracker from "./CalorieTracker";
+import WeightLossTracker from "./WeightLossTracker";
 
 export default function Diet() {
   return (
