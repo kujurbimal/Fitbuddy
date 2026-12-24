@@ -4,7 +4,7 @@ import WeightLossTracker from "./WeightLossTracker";
 const FOOD_OPTIONS = [
   { name: "Roti (1 medium)", calories: 110, protein: 3, carbs: 22, fat: 1.5 },
   { name: "Cooked rice (1 cup)", calories: 205, protein: 4, carbs: 45, fat: 0.4 },
-  { name: "Dal (1 cup)", calories: 180, protein: 10, carbs:  en: 0 },
+  { name: "Dal (1 cup)", calories: 180, protein: 10, carbs: 30, fat: 4 },
   { name: "Paneer (100 g)", calories: 265, protein: 18, carbs: 4, fat: 20 },
   { name: "Idli (2 pieces)", calories: 120, protein: 4, carbs: 24, fat: 1 },
   { name: "Dosa (1 medium)", calories: 168, protein: 4, carbs: 25, fat: 6 },
