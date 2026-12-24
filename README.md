@@ -1,17 +1,52 @@
-# Ultimate Fitness App - Scaffold
+# Fitbuddy
 
-This repository is a starter scaffold for the cross-platform fitness application described in the product spec.
+**Your AI Fitness Companion** — a fitness and nutrition tracking platform for web and Android, designed for a global audience.
 
-## Contents
-- backend/  -> FastAPI backend with example endpoints
-- frontend_web/ -> Simple static landing page + React/Next placeholder
-- mobile/ -> React Native starter README and notes
-- infra/ -> Dockerfile and docker-compose sample
-- sql/ -> example database schema (Postgres)
+Fitbuddy helps people track meals, calories, macronutrients, hydration, workouts and progress. The product roadmap includes AI-assisted meal planning and food recognition. Nutrition estimates must be reviewed by users and are not medical advice.
 
-## How to use
-1. Inspect `backend/` to run the API locally (FastAPI + Uvicorn).
-2. Open `frontend_web/` to preview the landing page or hook into Next.js.
-3. Follow mobile/README.md to start a React Native project for iOS/Android.
+## Project structure
 
-This scaffold is intentionally minimal to help you iterate quickly.
+- `frontend_web/` — React web application (GitHub Pages deployment)
+- `backend/` — FastAPI service scaffold
+- `mobile/` — Expo / React Native implementation notes
+- `sql/` — PostgreSQL schema
+- `infra/` — container infrastructure
+
+## Web app
+
+After the repository is renamed to `Fitbuddy` and GitHub Pages is enabled, the intended URL is:
+
+`https://kujurbimal.github.io/Fitbuddy/`
+
+The GitHub Actions workflow builds `frontend_web` and publishes its build output to Pages.
+
+## Run locally
+
+```bash
+cd frontend_web
+npm install
+npm start
+```
+
+## Backend
+
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+API docs are available at `/docs` when the API is running.
+
+## Current implementation status
+
+This repository is an early scaffold, not a production-ready MyFitnessPal replacement. Authentication, secure persistent storage, validated nutrition data, barcode integration, AI food estimation, privacy controls and production deployment still require implementation and testing.
+
+## Brand
+
+- Product: **Fitbuddy**
+- Tagline: **Your AI Fitness Companion**
+- Initial app target: Android
+- Web: GitHub Pages
+- Backend: FastAPI
+- Database direction: PostgreSQL / Supabase
