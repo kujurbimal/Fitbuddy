@@ -50,3 +50,16 @@ This repository is an early scaffold, not a production-ready MyFitnessPal replac
 - Web: GitHub Pages
 - Backend: FastAPI
 - Database direction: PostgreSQL / Supabase
+
+## Supabase cloud setup (Fitbuddy 4.0)
+
+1. Create a project at https://supabase.com and open its SQL Editor.
+2. Run the complete script in `sql/supabase_fitbuddy_v4.sql`. It creates private profile and daily diary tables with Row Level Security (RLS).
+3. In Supabase Authentication → URL Configuration, set the Site URL to `https://kujurbimal.github.io` and add `https://kujurbimal.github.io/Fitbuddy/**` as a redirect URL if email confirmation is enabled.
+4. In GitHub, open Settings → Secrets and variables → Actions → New repository secret. Add:
+   - `REACT_APP_SUPABASE_URL` — your Supabase Project URL.
+   - `REACT_APP_SUPABASE_ANON_KEY` — your Supabase publishable/anon client key.
+5. Never put a Supabase service-role key in this public frontend or GitHub Pages.
+6. Re-run the Pages workflow after saving the secrets.
+
+The account page provides email/password sign-up, sign-in, profile and nutrition-goal editing. Cloud diary synchronization requires the SQL setup and Supabase environment variables before deployment.
