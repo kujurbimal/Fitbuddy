@@ -81,3 +81,17 @@ header { position: sticky; top: 0; z-index: 10; box-shadow: 0 3px 16px rgba(16,4
 .fb-disclaimer { color:#89968e; font-size:11px; text-align:center; margin:0; }
 @media (max-width:850px) { .fb-summary-grid { grid-template-columns:1fr 1fr; } .fb-water-card { grid-column:span 2; } .fb-form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:560px) { .page-content { width:calc(100% - 24px); margin:18px auto 36px; } .fb-welcome { display:block; } .fb-date { margin-top:12px; } .fb-summary-grid { grid-template-columns:1fr; } .fb-water-card { grid-column:auto; } .fb-card,.weight-loss { padding:17px; } .fb-form-grid { grid-template-columns:1fr 1fr; } .fb-field-wide { grid-column:span 2; } .fb-food-form { padding:13px; } .fb-food-entry { gap:7px; } header { padding:13px 16px !important; } }
+
+/* Fitbuddy 4.0 account */
+.fb-account-card{max-width:850px;margin:30px auto;padding:clamp(20px,4vw,38px);background:#fff;border:1px solid var(--fb-line);border-radius:20px;box-shadow:0 8px 28px rgba(16,44,37,.05)}
+.fb-account-card h1{margin:5px 0 8px;font:800 clamp(25px,4vw,34px) Manrope,sans-serif;color:var(--fb-ink)}
+.fb-account-card p{color:var(--fb-muted)}
+.fb-account-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.fb-account-form .fb-primary-button{align-self:end;margin:0;min-height:42px}
+.fb-account-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.fb-secondary-button,.fb-link-button{border:1px solid var(--fb-line);border-radius:9px;background:#fff;padding:10px 14px;color:var(--fb-ink);font-weight:700;cursor:pointer}
+.fb-link-button{border:0;padding:12px 0 0;color:var(--fb-green)}
+.fb-success{color:#14794f!important;background:#effaf3;padding:12px;border-radius:9px}
+.fb-error{color:#a52f28!important;background:#fff1ef;padding:12px;border-radius:9px}
+.fb-cloud-note{border-top:1px solid var(--fb-line);margin-top:24px;padding-top:16px;font-size:12px}
+@media(max-width:600px){.fb-account-form{grid-template-columns:1fr}.fb-account-top{align-items:flex-start;flex-direction:column}}
