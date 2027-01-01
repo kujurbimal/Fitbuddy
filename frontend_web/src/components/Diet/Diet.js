@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import { useAuth } from "../../auth/AuthContext";
 import WeightLossTracker from "./WeightLossTracker";
 
 const FOOD_OPTIONS = [
@@ -129,7 +130,44 @@ function Metric({ label, value, unit, tone }) {
 }
 
 export default function Diet() {
+  const { user, supabase } = useAuth();
   const [diary, setDiary] = useState(readDiary);
+  const [cloudReady, setCloudReady] = useState(false);
+  const [syncStatus, setSyncStatus] = useState("");
+  const diaryDate = new Date().toISOString().slice(0, 10);
+
+  useEffect(() => {
+    let active = true;
+    setCloudReady(false);
+    if (!user || !supabase) { setSyncStatus(""); return () => { active = false; }; }
+    setSyncStatus("Loading cloud diary…");
+    supabase.from("daily_diaries").select("entries,water,calorie_goal")
+      .eq("user_id", user.id).eq("diary_date", diaryDate).maybeSingle()
+      .then(({ data, error }) => {
+        if (!active) return;
+        if (error) { setSyncStatus("Cloud sync unavailable: " + error.message); return; }
+        const next = data
+          ? { entries: Array.isArray(data.entries) ? data.entries : [], water: Number(data.water || 0), goal: Number(data.calorie_goal || 2000) }
+          : { entries: [], water: 0, goal: 2000 };
+        setDiary(next);
+        localStorage.setItem("fitbuddy-diary-" + today, JSON.stringify(next));
+        setCloudReady(true);
+        setSyncStatus("Synced to your account");
+      });
+    return () => { active = false; };
+  }, [user, supabase, diaryDate]);
+
+  useEffect(() => {
+    if (!user || !supabase || !cloudReady) return;
+    let active = true;
+    supabase.from("daily_diaries").upsert({
+      user_id: user.id, diary_date: diaryDate, entries: diary.entries,
+      water: diary.water, calorie_goal: diary.goal, updated_at: new Date().toISOString()
+    }, { onConflict: "user_id,diary_date" }).then(({ error }) => {
+      if (active) setSyncStatus(error ? "Sync error: " + error.message : "Synced to your account");
+    });
+    return () => { active = false; };
+  }, [diary, user, supabase, cloudReady, diaryDate]);
   const [foodName, setFoodName] = useState("");
   const [meal, setMeal] = useState("Breakfast");
   const [calories, setCalories] = useState("");
@@ -217,6 +255,7 @@ export default function Diet() {
         <div className="fb-date">{today}</div>
       </section>
 
+      {user && <p className="fb-sync-status" role="status">{syncStatus || "Preparing cloud sync…"}</p>}
       <section className="fb-summary-grid" aria-label="Daily nutrition summary">
         <article className="fb-card fb-calorie-card">
           <div className="fb-card-heading"><span>Calories today</span><span className="fb-icon">✦</span></div>
